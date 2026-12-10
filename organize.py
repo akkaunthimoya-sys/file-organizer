@@ -12,7 +12,11 @@ def organize(directory: Path, apply: bool = False) -> None:
         extension = source.suffix.lower().lstrip('.') or 'no-extension'
         if not extension.isalnum():
             extension = 'other'
-        target = directory / extension / source.name
+        destination = directory / extension
+        if destination.is_symlink():
+            print(f'SKIP (symlink folder): {destination}')
+            continue
+        target = destination / source.name
         if target.exists():
             print(f'SKIP (exists): {source.name} -> {target}')
             continue
