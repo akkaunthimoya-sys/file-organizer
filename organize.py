@@ -10,7 +10,7 @@ def organize(directory: Path, apply: bool = False) -> None:
         if not source.is_file() or source.is_symlink() or source.name.startswith('.'):
             continue
         extension = source.suffix.lower().lstrip('.') or 'no-extension'
-        if not extension.isalnum():
+        if extension != 'no-extension' and not extension.isalnum():
             extension = 'other'
         destination = directory / extension
         if destination.is_symlink():
